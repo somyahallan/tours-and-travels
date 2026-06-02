@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Himalayan Trails — Tours, Treks & Travel across Himachal</title>
+  <style>
+    :root {
+      --bg: #0e1b14;
+      --pine: #1f5f4a;
+      --pine-light: #2e8b6f;
+      --snow: #f4f7f5;
+      --sun: #f0a830;
+      --text: #1c2620;
+      --muted: #5a6b62;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      line-height: 1.6;
+      background: var(--snow);
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    .container { width: min(1100px, 90%); margin: 0 auto; }
+
+    /* ---------- Header ---------- */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 50;
+      background: rgba(14, 27, 20, 0.85);
+      backdrop-filter: blur(8px);
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 0;
+    }
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--snow);
+      letter-spacing: 0.5px;
+    }
+    .logo span { color: var(--sun); }
+    .nav-links { display: flex; gap: 1.75rem; }
+    .nav-links a {
+      color: var(--snow);
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--sun); }
+    .nav-cta {
+      background: var(--sun);
+      color: var(--bg) !important;
+      padding: 0.55rem 1.2rem;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .menu-toggle { display: none; font-size: 1.6rem; color: var(--snow); background: none; border: none; cursor: pointer; }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      color: var(--snow);
+      background:
+        linear-gradient(rgba(14,27,20,0.55), rgba(14,27,20,0.75)),
+        url('https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+    }
+    .hero-content { max-width: 640px; }
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      line-height: 1.15;
+      margin-bottom: 1.2rem;
+    }
+    .hero h1 span { color: var(--sun); }
+    .hero p {
+      font-size: 1.15rem;
+      margin-bottom: 2rem;
+      color: #e3ebe6;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.85rem 1.8rem;
+      border-radius: 999px;
+      font-weight: 600;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary { background: var(--sun); color: var(--bg); }
+    .btn-outline { border: 2px solid var(--snow); color: var(--snow); margin-left: 0.8rem; }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.25); }
+
+    /* ---------- Sections ---------- */
+    section { padding: 5rem 0; }
+    .section-head { text-align: center; max-width: 620px; margin: 0 auto 3rem; }
+    .section-head h2 { font-size: 2rem; color: var(--pine); margin-bottom: 0.6rem; }
+    .section-head p { color: var(--muted); }
+
+    /* ---------- Tour cards ---------- */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.8rem;
+    }
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(20,40,30,0.08);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 14px 30px rgba(20,40,30,0.15); }
+    .card img { width: 100%; height: 200px; object-fit: cover; }
+    .card-body { padding: 1.3rem; }
+    .card-body h3 { color: var(--pine); margin-bottom: 0.4rem; }
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--pine-light);
+      background: #e4f3ec;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 0.8rem;
+    }
+    .card-body p { color: var(--muted); font-size: 0.92rem; margin-bottom: 1rem; }
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+    }
+    .price { font-weight: 700; color: var(--text); }
+    .price small { color: var(--muted); font-weight: 400; }
+    .card-link { color: var(--pine-light); font-weight: 600; }
+
+    /* ---------- Why us ---------- */
+    .why { background: #fff; }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      text-align: center;
+    }
+    .feature .icon { font-size: 2.4rem; margin-bottom: 0.8rem; }
+    .feature h3 { color: var(--pine); margin-bottom: 0.4rem; }
+    .feature p { color: var(--muted); font-size: 0.92rem; }
+
+    /* ---------- CTA / Booking ---------- */
+    .booking {
+      background: linear-gradient(135deg, var(--pine), var(--pine-light));
+      color: var(--snow);
+      border-radius: 24px;
+      padding: 3rem;
+      text-align: center;
+      margin: 0 auto;
+    }
+    .booking h2 { font-size: 2rem; margin-bottom: 0.6rem; }
+    .booking p { margin-bottom: 2rem; color: #dff0e8; }
+    .book-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      justify-content: center;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .book-form input, .book-form select {
+      flex: 1 1 180px;
+      padding: 0.8rem 1rem;
+      border: none;
+      border-radius: 10px;
+      font-size: 0.95rem;
+    }
+    .book-form button {
+      flex: 1 1 180px;
+      background: var(--sun);
+      color: var(--bg);
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .book-form button:hover { transform: translateY(-2px); }
+
+    /* ---------- Footer ---------- */
+    footer {
+      background: var(--bg);
+      color: #c4d2ca;
+      padding: 3rem 0 1.5rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+    .footer-grid h4 { color: var(--snow); margin-bottom: 0.8rem; }
+    .footer-grid a { display: block; color: #c4d2ca; font-size: 0.9rem; margin-bottom: 0.4rem; }
+    .footer-grid a:hover { color: var(--sun); }
+    .footer-bottom {
+      text-align: center;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 1.5rem;
+      font-size: 0.85rem;
+      color: #8ca093;
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 720px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%; left: 0; right: 0;
+        flex-direction: column;
+        background: var(--bg);
+        padding: 1rem 5%;
+        gap: 1rem;
+      }
+      .nav-links.open { display: flex; }
+      .menu-toggle { display: block; }
+      .btn-outline { margin-left: 0; margin-top: 0.8rem; }
+      .booking { padding: 2rem 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo">Himalayan<span>Trails</span></div>
+        <div class="nav-links" id="navLinks">
+          <a href="#tours">Tours</a>
+          <a href="#treks">Treks</a>
+          <a href="#why">Why Us</a>
+          <a href="#book" class="nav-cta">Book Now</a>
+        </div>
+        <button class="menu-toggle" id="menuToggle">&#9776;</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <h1>Discover the soul of <span>Himachal</span>, one trail at a time</h1>
+        <p>From the snow peaks of Spiti to the meadows of Kasol — handcrafted tours, guided treks and complete travel plans across every corner of Himachal Pradesh.</p>
+        <a href="#book" class="btn btn-primary">Plan My Trip</a>
+        <a href="#tours" class="btn btn-outline">Explore Tours</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tours -->
+  <section id="tours">
+    <div class="container">
+      <div class="section-head">
+        <h2>Popular Tours</h2>
+        <p>Curated journeys through the valleys, monasteries and hill towns that make Himachal unforgettable.</p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1593181629936-11c609b8db9b?auto=format&fit=crop&w=800&q=80" alt="Spiti Valley" />
+          <div class="card-body">
+            <span class="tag">Road Trip</span>
+            <h3>Spiti Valley Circuit</h3>
+            <p>A high-altitude desert adventure through ancient monasteries, blue lakes and remote villages.</p>
+            <div class="card-meta">
+              <span class="price">₹24,999 <small>/ 7 days</small></span>
+              <a href="#book" class="card-link">Book →</a>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1605640840605-14ac1855827b?auto=format&fit=crop&w=800&q=80" alt="Manali" />
+          <div class="card-body">
+            <span class="tag">Family</span>
+            <h3>Manali &amp; Solang Escape</h3>
+            <p>Snow activities, riverside cafés and the magic of Old Manali — perfect for families and first-timers.</p>
+            <div class="card-meta">
+              <span class="price">₹12,499 <small>/ 4 days</small></span>
+              <a href="#book" class="card-link">Book →</a>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=800&q=80" alt="Shimla" />
+          <div class="card-body">
+            <span class="tag">Heritage</span>
+            <h3>Shimla &amp; Kufri Retreat</h3>
+            <p>Colonial charm, toy-train rides and pine-clad ridges in the queen of hill stations.</p>
+            <div class="card-meta">
+              <span class="price">₹10,999 <small>/ 3 days</small></span>
+              <a href="#book" class="card-link">Book →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Treks -->
+  <section id="treks" style="background:#eef4f0;">
+    <div class="container">
+      <div class="section-head">
+        <h2>Guided Treks</h2>
+        <p>Lace up for the mountains. Certified guides, tested routes and small groups on every trek.</p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=800&q=80" alt="Triund Trek" />
+          <div class="card-body">
+            <span class="tag">Beginner</span>
+            <h3>Triund Trek</h3>
+            <p>An easy overnight trek above McLeod Ganj with sweeping Dhauladhar views.</p>
+            <div class="card-meta">
+              <span class="price">₹3,499 <small>/ 2 days</small></span>
+              <a href="#book" class="card-link">Book →</a>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=800&q=80" alt="Hampta Pass" />
+          <div class="card-body">
+            <span class="tag">Moderate</span>
+            <h3>Hampta Pass Trek</h3>
+            <p>Cross from green Kullu valleys into the barren beauty of Lahaul in five stunning days.</p>
+            <div class="card-meta">
+              <span class="price">₹9,999 <small>/ 5 days</small></span>
+              <a href="#book" class="card-link">Book →</a>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?auto=format&fit=crop&w=800&q=80" alt="Kheerganga" />
+          <div class="card-body">
+            <span class="tag">Easy</span>
+            <h3>Kheerganga Trek</h3>
+            <p>Forest trails to natural hot springs in the heart of the Parvati Valley.</p>
+            <div class="card-meta">
+              <span class="price">₹4,299 <small>/ 2 days</small></span>
+              <a href="#book" class="card-link">Book →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Us -->
+  <section id="why" class="why">
+    <div class="container">
+      <div class="section-head">
+        <h2>Why Travel With Us</h2>
+        <p>Local roots, thousands of happy travellers, and a promise to keep the mountains as beautiful as we found them.</p>
+      </div>
+      <div class="features">
+        <div class="feature">
+          <div class="icon">🏔️</div>
+          <h3>100% Local Guides</h3>
+          <p>Born-and-raised Himachali experts who know every shortcut and sunrise spot.</p>
+        </div>
+        <div class="feature">
+          <div class="icon">💰</div>
+          <h3>Best Price Promise</h3>
+          <p>Transparent pricing with no hidden costs — pay only for what you experience.</p>
+        </div>
+        <div class="feature">
+          <div class="icon">🛡️</div>
+          <h3>Safe &amp; Insured</h3>
+          <p>First-aid trained crews, quality gear and 24×7 on-trip support.</p>
+        </div>
+        <div class="feature">
+          <div class="icon">🌿</div>
+          <h3>Eco-Friendly</h3>
+          <p>Leave-no-trace treks and partnerships with local mountain communities.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking -->
+  <section id="book">
+    <div class="container">
+      <div class="booking">
+        <h2>Plan Your Himachal Adventure</h2>
+        <p>Tell us where you want to go — we'll craft the perfect itinerary and call you back within 24 hours.</p>
+        <form class="book-form" onsubmit="handleBooking(event)">
+          <input type="text" placeholder="Your name" required />
+          <input type="tel" placeholder="Phone number" required />
+          <select required>
+            <option value="" disabled selected>Choose a destination</option>
+            <option>Spiti Valley</option>
+            <option>Manali</option>
+            <option>Shimla</option>
+            <option>Triund Trek</option>
+            <option>Hampta Pass</option>
+            <option>Kheerganga</option>
+            <option>Custom Plan</option>
+          </select>
+          <button type="submit">Get a Callback</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="logo" style="margin-bottom:0.8rem;">Himalayan<span>Trails</span></div>
+          <p style="font-size:0.9rem;">Your trusted travel partner for tours, treks and getaways across Himachal Pradesh.</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <a href="#tours">Tours</a>
+          <a href="#treks">Treks</a>
+          <a href="#why">Why Us</a>
+          <a href="#book">Book Now</a>
+        </div>
+        <div>
+          <h4>Destinations</h4>
+          <a href="#">Spiti Valley</a>
+          <a href="#">Manali &amp; Kullu</a>
+          <a href="#">Shimla</a>
+          <a href="#">Parvati Valley</a>
+        </div>
+        <div>
+          <h4>Get in Touch</h4>
+          <a href="tel:+919000000000">📞 +91 90000 00000</a>
+          <a href="mailto:hello@himalayantrails.in">✉️ hello@himalayantrails.in</a>
+          <a href="#">📍 The Mall Road, Shimla, HP</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2026 Himalayan Trails. All rights reserved. Made with ❤️ in the mountains.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const toggle = document.getElementById('menuToggle');
+    const links = document.getElementById('navLinks');
+    toggle.addEventListener('click', () => links.classList.toggle('open'));
+    links.addEventListener('click', () => links.classList.remove('open'));
+
+    // Booking form (demo)
+    function handleBooking(e) {
+      e.preventDefault();
+      alert('Thank you! Our team will call you back within 24 hours. 🏔️');
+      e.target.reset();
+    }
+  </script>
+
+</body>
+</html>
